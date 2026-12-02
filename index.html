@@ -29,6 +29,16 @@ body {
 }
 h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
 
+/* Setup warning banner */
+#config-warning {
+  display: none; width: 100%; max-width: 760px;
+  background: var(--red-light); border: 1.5px solid #fca5a5;
+  color: var(--red); border-radius: var(--radius-md);
+  padding: 14px 16px; margin-bottom: 16px;
+  font-size: 14px; line-height: 1.5; font-weight: 500;
+}
+#config-warning code { font-family: ui-monospace, Menlo, monospace; font-size: 13px; }
+
 /* Shell */
 .pa-shell {
   width: 390px; background: var(--gray-50);
@@ -109,6 +119,13 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
   font-family: 'DM Sans', sans-serif; transition: background 0.15s;
 }
 .pa-btn-secondary:hover { background: var(--blue-light); }
+.pa-btn-danger {
+  width: 100%; height: 48px; background: #fff; color: var(--red);
+  border: 1.5px solid #fca5a5; font-size: 15px; font-weight: 600;
+  cursor: pointer; border-radius: var(--radius-sm); margin-top: 10px;
+  font-family: 'DM Sans', sans-serif; transition: background 0.15s;
+}
+.pa-btn-danger:hover { background: var(--red-light); }
 
 /* Section label */
 .pa-section-label {
@@ -116,6 +133,19 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
   text-transform: uppercase; letter-spacing: 0.08em; margin: 20px 0 10px;
 }
 .pa-section-label:first-child { margin-top: 0; }
+
+/* Current status card on the service screen */
+.status-card {
+  background: #fff; border: 1.5px solid var(--gray-200);
+  border-radius: var(--radius-md); padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.status-card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.status-card-label {
+  font-size: 10px; font-weight: 600; color: var(--gray-400);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.status-card-meta { font-size: 13px; color: var(--gray-600); margin-top: 8px; line-height: 1.45; }
 
 /* Search */
 .search-wrap { position: relative; margin-bottom: 14px; }
@@ -161,16 +191,6 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
 .badge-inprog { background: var(--blue-light); color: var(--blue); }
 .badge-policed { background: var(--purple-light); color: var(--purple); }
 
-/* Checkboxes */
-.pa-checkbox-row {
-  background: #fff; border: 1.5px solid var(--gray-200);
-  border-radius: var(--radius-sm); padding: 12px 14px;
-  margin-bottom: 6px; display: flex; align-items: center; gap: 12px;
-}
-.pa-checkbox-row input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--blue); flex-shrink: 0; cursor: pointer; }
-.pa-checkbox-row label { font-size: 14px; color: var(--gray-900); cursor: pointer; flex: 1; line-height: 1.4; }
-.pa-checkbox-row label.done { color: var(--gray-400); text-decoration: line-through; }
-
 /* Textarea */
 .pa-textarea {
   width: 100%; border: 1.5px solid var(--gray-200); background: #fff;
@@ -182,9 +202,6 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
 
 /* Footer */
 .pa-footer { padding: 16px 20px; background: #fff; border-top: 1px solid var(--gray-200); flex-shrink: 0; }
-.pa-progress-bar { width: 100%; height: 6px; background: var(--gray-200); border-radius: 99px; margin-bottom: 6px; overflow: hidden; }
-.pa-progress-fill { height: 100%; background: var(--blue); border-radius: 99px; transition: width 0.3s ease; }
-.pa-progress-text { font-size: 12px; color: var(--gray-400); margin-bottom: 12px; font-weight: 500; }
 
 /* Overlay */
 .pa-overlay {
@@ -289,16 +306,6 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
 .autocomplete-item:hover { background: var(--blue-light); color: var(--blue); }
 .autocomplete-item mark { background: none; color: var(--blue); font-weight: 600; }
 .autocomplete-empty { padding: 11px 14px; font-size: 14px; color: var(--gray-400); font-family: 'DM Sans', sans-serif; }
-.task-na-btn {
-  font-size: 11px; font-weight: 600; padding: 3px 8px;
-  border-radius: 20px; border: 1.5px solid var(--gray-200);
-  background: #fff; color: var(--gray-400); cursor: pointer;
-  font-family: 'DM Sans', sans-serif; white-space: nowrap;
-  transition: all 0.15s; flex-shrink: 0;
-}
-.task-na-btn.active { background: var(--gray-100); border-color: var(--gray-400); color: var(--gray-600); }
-.pa-checkbox-row.na { background: var(--gray-50); }
-.pa-checkbox-row.na label { color: var(--gray-400); text-decoration: line-through; }
 .modal-overlay {
   display: none; position: absolute; top: 0; left: 0;
   width: 100%; height: 100%;
@@ -359,6 +366,8 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
 </head>
 <body>
 <h2 class="sr-only">CleanCheck app</h2>
+
+<div id="config-warning"></div>
 
 <div class="pa-shell">
   <div class="pa-overlay" id="submit-overlay">
@@ -489,7 +498,7 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
     </div>
   </div>
 
-  <!-- SCREEN 4: TASKS -->
+  <!-- SCREEN 4: SERVICE -->
   <div id="s-tasks" class="pa-screen">
     <div class="pa-header">
       <button class="pa-back" onclick="nav('s-floors')">&#8592; Floors</button>
@@ -497,45 +506,69 @@ h2.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip
     </div>
     <div class="pa-body">
       <div id="task-room-meta" style="font-size:12px; color:var(--gray-400); margin-bottom:16px;"></div>
-      <div class="pa-section-label">Cleaning tasks</div>
-      <div id="task-gallery"></div>
+      <div class="pa-section-label" style="margin-top:0;">Current status</div>
+      <div class="status-card">
+        <div class="status-card-top">
+          <span class="status-card-label">This washroom</span>
+          <span class="pa-badge badge-pending" id="status-card-badge">Pending</span>
+        </div>
+        <div class="status-card-meta" id="status-card-meta">Not done yet today.</div>
+      </div>
       <div class="pa-section-label">Comment</div>
-      <textarea class="pa-textarea" rows="3" placeholder="Optional note..."></textarea>
+      <textarea class="pa-textarea" id="task-comment" rows="4" placeholder="Optional note for the supervisor..."></textarea>
     </div>
     <div class="pa-footer">
-      <div class="pa-progress-bar"><div class="pa-progress-fill" id="task-fill" style="width:0%"></div></div>
-      <div class="pa-progress-text" id="task-count-label">0 of 11 tasks done</div>
-      <button class="pa-btn" id="done-btn" onclick="markStatus('serviced')" style="margin-top:0; opacity:0.4; cursor:default;">Mark as serviced</button>
-      <button class="pa-btn-secondary" id="patrol-btn" onclick="markStatus('patrolled')">Patrolled</button>
+      <button class="pa-btn" id="done-btn" onclick="markStatus('serviced')" style="margin-top:0;">Mark as serviced</button>
+      <button class="pa-btn-secondary" id="patrol-btn" onclick="markStatus('patrolled')">Mark as patrolled</button>
+      <button class="pa-btn-danger" id="unservice-btn" onclick="markStatus('pending')" style="display:none;">Mark as unserviced</button>
     </div>
   </div>
 
 </div>
 
 <script>
+/* ===========================================================================
+   STEP 1 - PASTE YOUR FIVE FLOW URLS HERE
+
+   In your working index.html, find the block that starts with
+   "─── Power Automate URLs ───". It has exactly these five lines.
+   Copy all five and paste them over the five lines below.
+   =========================================================================== */
+var HISTORY_FLOW_URL = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/8a08ed34dc884650ac1d7f6066099c79/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=3Yx71alZIlOIs2ukDjnywvkw9CdVKvCDvvgp4BuON1E';
+var FLOW_URL         = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/3f3b45d303be4abfb674c8a896c179b3/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=AKdQ0YJHe5QMgfnbdZk6pp2Qozp-5BKiwiCwoFuJZTY';
+var GET_FLOW_URL     = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/acb709b4fa794a0a856acde671ac017d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Em6TU2UK2re2W7SnDZIPun6_S9YfGUnJZ516JMXYBZs';
+var VALIDATE_URL     = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/84046b1b3ecb4fa79b86467d3c1e0227/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=k7Sm55r0DN0VVXdahk4nh5fJoUctfQiGHSKr6ghMuKY';
+var GET_WORKERS_URL  = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/c977f728155f40119dcf699b1035e40b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=qlkvgfXvF3t9KMVm5Vyhibt4cgVQEw-JJeW8uS-2jlM';
+
+/* ======================= nothing to change below here ===================== */
+
+// Shows a red banner on screen if the URLs above were not filled in,
+// instead of failing silently with a console error.
+function checkConfig() {
+  var missing = [];
+  if (HISTORY_FLOW_URL.indexOf('PASTE_') === 0) missing.push('HISTORY_FLOW_URL');
+  if (FLOW_URL.indexOf('PASTE_')         === 0) missing.push('FLOW_URL');
+  if (GET_FLOW_URL.indexOf('PASTE_')     === 0) missing.push('GET_FLOW_URL');
+  if (VALIDATE_URL.indexOf('PASTE_')     === 0) missing.push('VALIDATE_URL');
+  if (GET_WORKERS_URL.indexOf('PASTE_')  === 0) missing.push('GET_WORKERS_URL');
+  if (missing.length === 0) return true;
+  var el = document.getElementById('config-warning');
+  el.innerHTML = 'Setup not finished. These flow URLs are still placeholders: <code>' +
+                 missing.join('</code>, <code>') +
+                 '</code>. Open index.html, scroll to the top of the script tag, ' +
+                 'and paste in the five real URLs from your working copy.';
+  el.style.display = 'block';
+  return false;
+}
+
 // ─── Config ───────────────────────────────────────────────────────────────────
-var VALIDATE_URL = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/84046b1b3ecb4fa79b86467d3c1e0227/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=k7Sm55r0DN0VVXdahk4nh5fJoUctfQiGHSKr6ghMuKY';
-
-const TASKS = [
-  'Trash cans are clean',
-  'Floors are clean',
-  'Walls are clean',
-  'Doors and handles are clean',
-  'Windows and glass are clean',
-  'Vents and high shelves are free of dust',
-  'Ceilings and lights are free of dust',
-  'Light switches and buttons are clean',
-  'Hand sanitizer is full and working',
-  'Toilets, urinals, sinks, and mirrors are clean',
-  'Soap, paper towel, and toilet paper are full'
-];
-
 const STATUS_COLORS = {
   serviced:   'background:#e6f5ee;color:#1a7a4a',
   patrolled:  'background:#f3eeff;color:#5b3a8c',
   pending:    'background:#fef7e6;color:#7a5200'
 };
 const STATUS_LABELS = { serviced: 'Serviced', patrolled: 'Patrolled', pending: 'Pending' };
+const STATUS_BADGE_CLASS = { serviced: 'badge-done', patrolled: 'badge-policed', pending: 'badge-pending' };
 
 var currentCleaningService = '';
 
@@ -546,7 +579,6 @@ var allRooms = [];
 var currentBuilding = '';
 var currentFloor    = '';
 var currentRoomIdx  = null;
-var taskStates      = {};
 
 async function refreshAllRooms(screen) {
   var btnId = screen === 'buildings' ? 'buildings-refresh-btn' : 'floors-refresh-btn';
@@ -572,7 +604,7 @@ async function refreshAllRooms(screen) {
             roomNumber:    item.RoomNumber     || '',
             washroomId:    item.RoomCode       || '',
             status:        item.Status && item.Status.Value ? item.Status.Value.toLowerCase() : 'pending',
-            caretaker:     item.Caretaker      || '',
+            caretaker:     item.CaretakerName  || item.Caretaker || '',
             notes:         item.Notes          || '',
             timeSubmitted: item.TimeSubmitted   || ''
           };
@@ -601,7 +633,6 @@ function closeLogoutModal() {
 function confirmLogout() {
   document.getElementById('logout-modal').classList.remove('active');
   allRooms = [];
-  taskStates = {};
   document.getElementById('worker-input').value = '';
   document.getElementById('worker-select').value = '';
   document.getElementById('pin-input').value = '';
@@ -614,13 +645,6 @@ function nav(id) {
   document.querySelectorAll('.pa-screen').forEach(function(s) { s.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
 }
-
-// ─── Power Automate URLs ──────────────────────────────────────────────────────
-var HISTORY_FLOW_URL = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/8a08ed34dc884650ac1d7f6066099c79/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=3Yx71alZIlOIs2ukDjnywvkw9CdVKvCDvvgp4BuON1E';
-var FLOW_URL         = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/3f3b45d303be4abfb674c8a896c179b3/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=AKdQ0YJHe5QMgfnbdZk6pp2Qozp-5BKiwiCwoFuJZTY';
-var GET_FLOW_URL     = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/acb709b4fa794a0a856acde671ac017d/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=Em6TU2UK2re2W7SnDZIPun6_S9YfGUnJZ516JMXYBZs';
-var VALIDATE_URL     = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/84046b1b3ecb4fa79b86467d3c1e0227/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=k7Sm55r0DN0VVXdahk4nh5fJoUctfQiGHSKr6ghMuKY';
-var GET_WORKERS_URL  = 'https://4c7d86ae983aebff9a4cf8c04210a0.f4.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/c977f728155f40119dcf699b1035e40b/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=qlkvgfXvF3t9KMVm5Vyhibt4cgVQEw-JJeW8uS-2jlM';
 
 // ─── Dashboard ────────────────────────────────────────────────────────────────
 async function dashSearch() {
@@ -730,7 +754,7 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('dash-search-input').addEventListener('keydown', function(e) {
     if (e.key === 'Enter') dashSearch();
   });
-  loadWorkers();
+  if (checkConfig()) loadWorkers();
 });
 
 var allWorkerNames = [];
@@ -875,7 +899,7 @@ async function tryLogin() {
             roomNumber:    item.RoomNumber     || '',
             washroomId:    item.RoomCode       || '',
             status:        item.Status && item.Status.Value ? item.Status.Value.toLowerCase() : 'pending',
-            caretaker:     item.Caretaker      || '',
+            caretaker:     item.CaretakerName  || item.Caretaker || '',
             notes:         item.Notes          || '',
             timeSubmitted: item.TimeSubmitted   || ''
           };
@@ -1032,80 +1056,63 @@ function openBuilding(bName) {
   nav('s-floors');
 }
 
-// ─── Tasks ────────────────────────────────────────────────────────────────────
+// ─── Service screen ───────────────────────────────────────────────────────────
 function openRoom(roomId) {
   var room = allRooms.find(function(r) { return String(r.id) === String(roomId); });
   if (!room) return;
   currentRoomIdx = roomId;
-  var key = roomId;
-  if (!taskStates[key]) taskStates[key] = new Array(TASKS.length).fill('unchecked');
 
   var displayName = room.washroomId ? 'Room ' + room.roomNumber + ' \u00b7 Washroom ID ' + room.washroomId : 'Room ' + room.roomNumber;
   document.getElementById('task-room-title').textContent = displayName;
   document.getElementById('task-room-meta').textContent  = room.buildingName + ' \u00b7 Floor ' + room.floor;
-  renderTasks();
+  document.getElementById('task-comment').value = room.notes || '';
+
+  renderStatusCard(room);
   nav('s-tasks');
 }
 
-function renderTasks() {
-  var key    = currentRoomIdx;
-  var states = taskStates[key];
-  document.getElementById('task-gallery').innerHTML = TASKS.map(function(t, i) {
-    var state   = states[i];
-    var isChecked = state === 'checked';
-    var isNA      = state === 'na';
-    return '<div class="pa-checkbox-row' + (isNA ? ' na' : '') + '">' +
-      '<input type="checkbox" id="ck' + i + '" ' + (isChecked ? 'checked' : '') + (isNA ? ' disabled' : '') + ' onchange="toggleTask(' + i + ')">' +
-      '<label for="ck' + i + '" class="' + (isChecked ? 'done' : '') + '">' + t + '</label>' +
-      '<button class="task-na-btn' + (isNA ? ' active' : '') + '" onclick="toggleNA(' + i + ')">' + (isNA ? 'N/A ✓' : 'N/A') + '</button>' +
-    '</div>';
-  }).join('');
-  var actionable = states.filter(function(s) { return s !== 'na'; }).length;
-  var done       = states.filter(function(s) { return s === 'checked'; }).length;
-  var naCount    = states.filter(function(s) { return s === 'na'; }).length;
-  var allDone    = done === actionable && actionable >= 0;
-  var pct        = actionable > 0 ? Math.round(done / actionable * 100) : 100;
-  document.getElementById('task-fill').style.width        = pct + '%';
-  document.getElementById('task-count-label').textContent = done + ' of ' + actionable + ' tasks done' + (naCount > 0 ? ' (' + naCount + ' N/A)' : '');
-  var btn = document.getElementById('done-btn');
-  btn.style.opacity = allDone ? '1'       : '0.4';
-  btn.style.cursor  = allDone ? 'pointer' : 'default';
-  // Patrolled button is the inverse — available until everything is done, then greyed out
-  var patrolBtn = document.getElementById('patrol-btn');
-  patrolBtn.style.opacity = allDone ? '0.4'     : '1';
-  patrolBtn.style.cursor  = allDone ? 'default'  : 'pointer';
-}
+function renderStatusCard(room) {
+  var status = room.status || 'pending';
+  var badge  = document.getElementById('status-card-badge');
+  var meta   = document.getElementById('status-card-meta');
 
-function toggleTask(i) {
-  var states = taskStates[currentRoomIdx];
-  if (states[i] === 'na') return;
-  states[i] = states[i] === 'checked' ? 'unchecked' : 'checked';
-  renderTasks();
-}
+  badge.className   = 'pa-badge ' + (STATUS_BADGE_CLASS[status] || 'badge-pending');
+  badge.textContent = STATUS_LABELS[status] || status;
 
-function toggleNA(i) {
-  var states = taskStates[currentRoomIdx];
-  states[i] = states[i] === 'na' ? 'unchecked' : 'na';
-  renderTasks();
+  if (status === 'pending') {
+    meta.textContent = 'Not done yet today.';
+  } else {
+    var who  = room.caretaker ? ' by ' + room.caretaker : '';
+    var when = room.timeSubmitted ? ' at ' + formatDate(room.timeSubmitted) : '';
+    meta.textContent = (STATUS_LABELS[status] || status) + who + when + '.';
+  }
+
+  // "Mark as unserviced" only shows when the washroom is not already pending,
+  // and only for the caretaker whose name is on the record.
+  var worker  = document.getElementById('worker-select').value || '';
+  var isMine  = !room.caretaker ||
+                room.caretaker.trim().toLowerCase() === worker.trim().toLowerCase();
+  var canUndo = status !== 'pending' && isMine;
+  document.getElementById('unservice-btn').style.display = canUndo ? 'block' : 'none';
 }
 
 // ─── Submit ───────────────────────────────────────────────────────────────────
 async function markStatus(status) {
-  var states = taskStates[currentRoomIdx];
-  var allDone = states.every(function(s) { return s === 'checked' || s === 'na'; });
-  // Serviced requires everything done; Patrolled is blocked once everything is done
-  if (status === 'serviced' && !allDone) return;
-  if (status === 'patrolled' && allDone) return;
-
-  var room    = allRooms.find(function(r) { return String(r.id) === String(currentRoomIdx); });
+  var room = allRooms.find(function(r) { return String(r.id) === String(currentRoomIdx); });
   if (!room) return;
+  if (room.status === status) return;
+
   var worker  = document.getElementById('worker-select').value;
-  var comment = document.querySelector('.pa-textarea').value;
+  var comment = document.getElementById('task-comment').value;
+
+  var statusValue = status === 'patrolled' ? 'Patrolled'
+                  : status === 'pending'   ? 'Pending'
+                  : 'Serviced';
 
   var overlay = document.getElementById('submit-overlay');
   var msg     = document.getElementById('overlay-msg');
   msg.className   = 'pa-overlay-text';
-  msg.textContent = 'Submitting...';
+  msg.textContent = status === 'pending' ? 'Setting back to pending...' : 'Submitting...';
   overlay.classList.add('active');
 
   try {
@@ -1116,14 +1123,25 @@ async function markStatus(status) {
         building: room.buildingName,
         room:     room.roomNumber,
         worker:   worker,
-        status:   status === 'patrolled' ? 'Patrolled' : 'Serviced',
+        status:   statusValue,
         comment:  comment
       })
     });
     if (res.ok || res.status === 202) {
       msg.className   = 'pa-overlay-success';
-      msg.textContent = 'Submitted successfully!';
-      room.status = status === 'patrolled' ? 'patrolled' : 'serviced';
+      msg.textContent = status === 'pending' ? 'Set back to pending.' : 'Submitted successfully!';
+
+      room.status = status;
+      if (status === 'pending') {
+        room.caretaker     = '';
+        room.timeSubmitted = '';
+        room.notes         = '';
+      } else {
+        room.caretaker     = worker;
+        room.timeSubmitted = new Date().toISOString();
+        room.notes         = comment;
+      }
+
       renderBuildings();
       setTimeout(function() {
         overlay.classList.remove('active');
